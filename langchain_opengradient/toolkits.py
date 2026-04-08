@@ -151,7 +151,7 @@ class OpenGradientToolkit(BaseToolkit):
         self,
         model_cid: str,
         tool_name: str,
-        model_input_provider: Callable[..., InferenceResult],
+        model_input_provider: Callable[..., dict],
         model_output_formatter: Callable[..., str],
         tool_input_schema: Optional[Type[BaseModel]] = None,
         tool_description: str = "Executes the given ML model",
@@ -215,7 +215,7 @@ class OpenGradientToolkit(BaseToolkit):
             eth_volatility_tool = toolkit.create_run_model_tool(
                 model_cid = "QmRhcpDXfYCKsimTmJYrAVM4Bbvck59Zb2onj3MHv9Kw5N",
                 tool_name = "one_hour_eth_usdt_volatility",
-                model_input_provider = GetInputData(),
+                model_input_provider = GetInputData,
                 model_output_formatter = lambda x: format(
                     float(x.model_output["Y"].item()),
                     ".3%"
@@ -276,7 +276,6 @@ class OpenGradientToolkit(BaseToolkit):
 
             toolkit = OpenGradientToolkit()
             btc_workflow_tool = toolkit.create_read_workflow_tool(
-                tool_type=ToolType.LANGCHAIN,
                 workflow_contract_address="0x6e0641925b845A1ca8aA9a890C4DEF388E9197e0",
                 tool_name="ETH_Price_Forecast",
                 tool_description="Reads latest forecast for ETH price",
